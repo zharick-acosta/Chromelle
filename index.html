@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Chromelle — Generador de paletas</title>
+  <meta name="description" content="Genera paletas de colores armónicas a partir de un color base.">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app">
+    <header class="app__header">
+      <h1 class="brand">CHROMELLE</h1>
+    </header>
+
+    <main class="app__main">
+      <!-- Barra de color base -->
+      <section class="base-bar" aria-label="Color base">
+        <div class="base-bar__field">
+          <label for="base-color" class="base-bar__label">Color base</label>
+          <input type="color" id="base-color" value="#6A4C93" class="base-bar__picker" aria-describedby="base-hex">
+        </div>
+
+        <div class="base-bar__field">
+          <span class="base-bar__label">HEX</span>
+          <span id="base-hex" class="base-bar__value" aria-live="polite">#6A4C93</span>
+        </div>
+
+        <div class="base-bar__field">
+          <span class="base-bar__label">HSL</span>
+          <span id="base-hsl" class="base-bar__value" aria-live="polite">—</span>
+        </div>
+
+        <button type="button" id="btn-random" class="btn btn--primary">
+          ✦ Aleatorio
+        </button>
+                <button type="button" id="btn-export-all" class="btn btn--ghost" title="Descargar las 3 paletas en un JSON">
+          Exportar todo
+        </button>
+      </section>
+        <div class="base-bar__field">
+          <label for="shade-count" class="base-bar__label">Colores</label>
+          <select id="shade-count" class="base-bar__select" aria-label="Número de colores por paleta">
+            <option value="3">3</option>
+            <option value="4">4</option>
+            <option value="5" selected>5</option>
+          </select>
+        </div>
+      <!-- Secciones de paletas (contenido se genera en Etapa 3) -->
+      <section class="palette" aria-labelledby="title-mono">
+        <div class="palette__head">
+          <h2 id="title-mono" class="palette__title">Monocromática</h2>
+          <div class="palette__actions">
+            <button type="button" class="btn btn--ghost" data-copy-palette="mono">Copiar paleta</button>
+            <button type="button" class="btn btn--ghost" data-export="mono">Exportar JSON</button>
+          </div>
+        </div>
+        <div id="palette-mono" class="palette__swatches" aria-live="polite"></div>
+      </section>
+
+      <section class="palette" aria-labelledby="title-triadic">
+        <div class="palette__head">
+          <h2 id="title-triadic" class="palette__title">Triádica</h2>
+          <div class="palette__actions">
+            <button type="button" class="btn btn--ghost" data-copy-palette="triadic">Copiar paleta</button>
+            <button type="button" class="btn btn--ghost" data-export="triadic">Exportar JSON</button>
+          </div>
+        </div>
+        <div id="palette-triadic" class="palette__swatches" aria-live="polite"></div>
+      </section>
+
+      <section class="palette" aria-labelledby="title-complementary">
+        <div class="palette__head">
+          <h2 id="title-complementary" class="palette__title">Complementaria</h2>
+          <div class="palette__actions">
+            <button type="button" class="btn btn--ghost" data-copy-palette="complementary">Copiar paleta</button>
+            <button type="button" class="btn btn--ghost" data-export="complementary">Exportar JSON</button>
+          </div>
+        </div>
+        <div id="palette-complementary" class="palette__swatches" aria-live="polite"></div>
+      </section>
+    </main>
+
+    <footer class="app__footer">
+      <p>Chromelle — herramienta gratuita de paletas. Hecha con HTML, CSS y JS.</p>
+    </footer>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
