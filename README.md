@@ -32,8 +32,7 @@ Chromelle es una herramienta diseñada para el diseño y software, especializada
 ## 📸 Vista previa
 
 <div align="center">
-<!-- Reemplaza por una captura o GIF real del proyecto -->
-<img src="assets/preview.png" alt="Vista previa del proyecto" width="80%"/>
+<img width="828" height="1472" alt="WhatsApp Image 2026-12-16 at 15 38 03" src="https://github.com/user-attachments/assets/2d26ff29-5db4-465b-9144-974abe1f3a9e" />
 </div>
 
 <br>
